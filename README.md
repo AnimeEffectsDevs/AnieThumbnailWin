@@ -1,27 +1,28 @@
-# AnimeEffects .anie Windows Shell Thumbnailer
+# AnimeEffects Shell Thumbnailer
 
-A dependency-free Windows shell thumbnail provider (thumbnail DLL) for
-AnimeEffects project files (`.anie`). It shows the project's embedded artwork
-in Explorer instead of the generic file icon.
-
-The `.anie` container has no preview/thumbnail field. What it does embed is the
+A dependency-free Windows shell thumbnail provider for
+AnimeEffects project files (`.anie`). It shows the first frame of the project deduced from the keys and the embedded assets, 
+the`.anie` format has historically never had a thumbnail in the format itself, and instead of adding one and having only new project versions show their thumbnails this DLL takes the
 original imported PSD/ORA layer artwork, together with each layer's canvas
 rectangle, plus the object tree that says which layers the project actually
 shows. This provider reads both: it selects the visible object-tree layers,
 applies their first-frame transforms, depth, opacity, per-layer/folder HSV
-filter, PSD blend mode, and PSD clipping masks, decodes the PackBits bitmaps,
+filter, PSD blend mode, and PSD clipping masks, etc.,
 and composites the result into a 32-bit HBITMAP.
 
-That keeps the handler lightweight and safe:
+That makes the thumbnails faster to generate and the DLL lightweight, while also making it so we don't need to add more size to the project files themselves:
 
-- No Qt, OpenGL, AnimeEffects install, or external image files.
-- No render engine: a thumbnail is a file read, not a Qt/OpenGL project render.
+- No Qt, OpenGL, AnimeEffects install, external image files or traditional renderer, a thumbnail is a fancy file read.
 - ~194 KB DLL, static C runtime, no redistributable.
 - Bounds-checked parsing against untrusted files (512 MiB file cap, 64 Mpx
   layer cap, node/depth/string limits).
 - Implements `IThumbnailProvider` plus `IInitializeWithStream`,
   `IInitializeWithFile`, and `IInitializeWithItem`, which is the normal
   initialization set for Explorer thumbnails.
+
+## Installation
+Simply run the [provided installer](https://github.com/AnimeEffectsDevs/AnieThumbnailWin/releases/latest) and sign out of your pc or reboot explorer.
+Yes that's it.
 
 ## Build
 
