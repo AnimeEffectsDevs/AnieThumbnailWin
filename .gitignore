@@ -1,0 +1,16 @@
+/build/
+/build-*/
+/out/
+/.vs/
+/.vscode/
+/installer/Output/
+CMakeUserPresets.json
+*.user
+*.suo
+*.aps
+*.pdb
+*.ilk
+*.obj
+*.log
+Thumbs.db
+desktop.ini
